@@ -1,20 +1,12 @@
 from celery import shared_task
-from django.utils import timezone
 
-from rewards.models import RewardLog, ScheduledReward
+from rewards.services import RewardNotDueError, grant_scheduled_reward
 
 
 @shared_task(bind=True, max_retries=3)
 def process_scheduled_reward(self, reward_id):
     try:
-        reward = ScheduledReward.objects.get(id=reward_id)
-        if reward.execute_at <= timezone.now():
-            user = reward.user
-            user.coins += reward.amount
-            user.save()
-
-            RewardLog.objects.create(user=user, amount=reward.amount)
-
-            reward.delete()
-    except ScheduledReward.DoesNotExist:
-        self.retry(countdown=5)
+        return grant_scheduled_reward(reward_id)
+    except RewardNotDueError as exc:
+        # Пришли раньше срока — перепланируем на точное время награды.
+        raise self.retry(exc=exc, eta=exc.execute_at)
