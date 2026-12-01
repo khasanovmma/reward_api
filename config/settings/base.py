@@ -7,7 +7,7 @@ from split_settings.tools import include
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-env = environ.Env(DEFAULT=(bool, False))
+env = environ.Env(DEBUG=(bool, False))
 environ.Env.read_env(os.path.join(BASE_DIR, ".env"))
 
 
