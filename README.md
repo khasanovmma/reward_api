@@ -1,5 +1,7 @@
 # 🏆 Reward API
 
+[![CI](https://github.com/khasanovmma/reward_api/actions/workflows/ci.yml/badge.svg)](https://github.com/khasanovmma/reward_api/actions/workflows/ci.yml)
+
 **Reward API** — backend-приложение на Django, позволяющее управлять пользователями, начислять награды и обрабатывать отложенные задачи через Celery.
 
 ---
